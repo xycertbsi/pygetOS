@@ -1,5 +1,5 @@
 # pytheOS
-A CLI in Python to download Distros/Operating System in a simple way in a json structured source system.
+A CLI Tool in Python to download Distros/Operating System in a simple way in a json structured source system.
 
 ### Usage:
 ```
