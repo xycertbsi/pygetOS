@@ -15,3 +15,11 @@ python3 pytheos.py debian 13 amd64
 ```
 python3 pytheos.py debian 13 amd64 --output ~/debian13.iso
 ```
+
+### How is it work?
+First pytheos has a branch named: **'jsSource'** <br>
+there stored all the source files for indexing and version managment.
+
+### TODO
+Create the main base: *Done.*
+Add a search function: *in v1.1*
