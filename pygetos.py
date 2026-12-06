@@ -3,48 +3,44 @@ import sys
 import subprocess
 import json
 
+indexTree_url = "https://xycertbsi.github.io/pygetos_source"
 
 # check the distro is exists if its requested
 def checkExists(name, arch, version):
-    # exists in the index check
 
-    reqIndex = requests.get("https://xycertbsi.github.io/pytheOS/index.json")
-    jsIndex = json.loads(reqIndex.content);
-
-    neededName = f"{name}_{arch}"
-    jsIndex_dists_list = list(jsIndex["dists"])
-
-    existsIndex = 0
-    for i in jsIndex_dists_list:
-        if i == neededName:
-            existsIndex = 1
+    # checking the operating System exists in the INDEX
+    reqIndex = requests.get(f"{indexTree_url}/index.json")
+    jsIndex = json.loads(reqIndex.content)
+    distsList = list(jsIndex["dists"])
+    reqDistI = 0
+    for i in distsList:
+        if i == name:
+            reqDistI = 1
             continue
+    if reqDistI == 0: print(f"Operating System not exists: '{name}'"); sys.exit(1)
 
-    # if not exists quit right now.
-    if existsIndex == 0: return 0 
+    # checking the operating System with the architecure exists
+    req_fname = f"{name}_{arch}.json"
+    reqArch = requests.get(f"{indexTree_url}/sources/{req_fname}")
+    if reqArch.status_code == 404:
+        print(f"Operating System '{name}' not exists with architecure: '{arch}'")
+        sys.exit(1)
 
-    # version check
-
-    neededName_f = f"{name}_{arch}.json"
-
-    reqDist = requests.get(f"https://xycertbsi.github.io/pytheOS/{neededName_f}")
-    if reqDist.status_code == 404: print(f"OPEN TICKET - WRONG NAME FOR THE FILE BY INDEX: {neededName_f}"); sys.exit(1)
-
-    jsDist = json.loads(reqDist.content)
-    jsDist_version_list = list(jsDist["versions"])
-
-    existsDist = 0
-    for i in jsDist_version_list:
+    # checking the version is exists
+    reqVer = requests.get(f"{indexTree_url}/sources/{req_fname}")
+    jsDist = json.loads(reqVer.content)
+    findedDistUrl = list(jsDist["versions"])
+    for i in findedDistUrl:
         if i == version:
-            existsDist = 1
-            continue
-
-    return existsDist
+            return 1
+        
+    print(f"Operating system: '{name}' on '{arch}' of version: '{version}' not exists!")
+    return 0
 
 # get data
 def getUrl(name, arch, version):
     fname = f"{name}_{arch}.json"
-    distRQ = requests.get(f"https://xycertbsi.github.io/pytheOS/{fname}")
+    distRQ = requests.get(f"{indexTree_url}/sources/{fname}")
     jsDist = json.loads(distRQ.content)
     findedDistUrl = jsDist["versions"].get(version)
     return findedDistUrl
@@ -109,12 +105,11 @@ def main_init():
     name, version, arch, output_name = argParser()
 
     if checkExists(name, arch, version):
-        print(f"~ '{name}' - '{version}' on '{arch}' is found!")
+        print(f"Operating system: '{name}' on '{arch}' of version: '{version}' found!")
     else:
-        print(f"~ '{name}' - '{version}' on '{arch}' is not exists!")
         sys.exit(1)
 
-    wgetDownload(getUrl(name, arch, version), output_name)
+    #wgetDownload(getUrl(name, arch, version), output_name)
 
 if __name__ == "__main__":
     main_init()
