@@ -95,6 +95,10 @@ def argParser():
 
 # the downloader
 def wgetDownload(down_url, output_name):
+    if requests.get(down_url).status_code == 404:
+        print("The download URL got: 404 please open issue on pygetOS")
+        sys.exit(1)
+        
     if output_name is None:
         subprocess.run(["wget", f"{down_url}"])
     else:
