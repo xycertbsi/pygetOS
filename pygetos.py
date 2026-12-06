@@ -109,7 +109,7 @@ def main_init():
     else:
         sys.exit(1)
 
-    #wgetDownload(getUrl(name, arch, version), output_name)
+    wgetDownload(getUrl(name, arch, version), output_name)
 
 if __name__ == "__main__":
     main_init()
