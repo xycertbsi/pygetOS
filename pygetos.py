@@ -51,8 +51,6 @@ def phelp():
     sys.exit(1)
 
 # argument parser
-#   0       1        2       3        4        5
-# main.py <name> <version> <arch> [--output <name>]
 def argParser():
     # create def global vars(i think)
     name = None
